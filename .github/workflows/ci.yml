@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Test & Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Configure git identity for worktree tests
+        run: |
+          git config --global user.name "NexusCode CI"
+          git config --global user.email "ci@nexuscode.dev"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate icons
+        run: pnpm icons
+
+      - name: Typecheck all packages
+        run: pnpm typecheck
+
+      - name: Build all packages & desktop bundle
+        run: pnpm build
+
+      - name: Run full test suite
+        run: pnpm test
+
+      - name: Verify CLI doctor
+        run: node apps/server/dist/cli.js doctor --json

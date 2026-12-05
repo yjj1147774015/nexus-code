@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-electron/
+apps/desktop/bundle/
+apps/desktop/release/
+apps/web/dist/
+*.tsbuildinfo
+
+# Runtime & user data
+.nexus/
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/

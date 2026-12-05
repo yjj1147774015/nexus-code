@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a122a"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect x="80" y="80" width="864" height="864" rx="200" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="8"/>
+  <g stroke="#38bdf8" stroke-width="28" stroke-linecap="round">
+    <line x1="512" y1="235" x2="768" y2="399"/>
+    <line x1="768" y1="399" x2="768" y2="665"/>
+    <line x1="768" y1="665" x2="512" y2="808"/>
+    <line x1="512" y1="808" x2="256" y2="665"/>
+    <line x1="256" y1="665" x2="256" y2="399"/>
+    <line x1="256" y1="399" x2="512" y2="235"/>
+    <line x1="512" y1="522" x2="512" y2="235"/>
+    <line x1="512" y1="522" x2="768" y2="399"/>
+    <line x1="512" y1="522" x2="768" y2="665"/>
+    <line x1="512" y1="522" x2="512" y2="808"/>
+    <line x1="512" y1="522" x2="256" y2="665"/>
+    <line x1="512" y1="522" x2="256" y2="399"/>
+  </g>
+  <circle cx="512" cy="235" r="56" fill="#34d399"/>
+  <circle cx="768" cy="399" r="56" fill="#60a5fa"/>
+  <circle cx="768" cy="665" r="56" fill="#34d399"/>
+  <circle cx="512" cy="808" r="56" fill="#60a5fa"/>
+  <circle cx="256" cy="665" r="56" fill="#34d399"/>
+  <circle cx="256" cy="399" r="56" fill="#60a5fa"/>
+  <circle cx="512" cy="522" r="82" fill="#f8fafc"/>
+</svg>

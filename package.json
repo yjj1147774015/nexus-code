@@ -1,0 +1,27 @@
+{
+  "name": "nexus-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NexusCode — Unified Multi-Agent Coding Control Plane & Worktree Swarm IDE for Codex, Claude Code, Antigravity, DeepSeek Harness (DSH), Kimi, Qwen Code, CodeBuddy & GLM",
+  "license": "MIT",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @nexuscode/contracts build && pnpm --filter @nexuscode/platform build && pnpm --filter @nexuscode/mcp-bridge build && pnpm --filter @nexuscode/web build && pnpm --filter @nexuscode/server build && pnpm --filter @nexuscode/desktop build",
+    "build:desktop-bundle": "node scripts/build-desktop-bundles.mjs",
+    "dev:server": "pnpm --filter @nexuscode/server dev",
+    "dev:web": "pnpm --filter @nexuscode/web dev",
+    "doctor": "node apps/server/dist/cli.js doctor",
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.7"
+  }
+}
