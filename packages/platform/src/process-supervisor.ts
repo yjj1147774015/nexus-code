@@ -160,14 +160,13 @@ export async function execShellCapture(
   options: { cwd: string; env?: Record<string, string>; timeoutMs?: number }
 ): Promise<{ exitCode: number; stdout: string; stderr: string; timedOut: boolean }> {
   const isWin = process.platform === 'win32';
-  const shellCmd = isWin ? 'cmd.exe' : '/bin/sh';
-  const shellArgs = isWin ? ['/d', '/s', '/c', commandLine] : ['-c', commandLine];
 
   const proc = new ManagedProcess({
-    command: shellCmd,
-    args: shellArgs,
+    command: isWin ? commandLine : '/bin/sh',
+    args: isWin ? [] : ['-c', commandLine],
     cwd: options.cwd,
     env: options.env,
+    shell: isWin,
     timeoutMs: options.timeoutMs ?? 120000
   });
 
