@@ -24,7 +24,7 @@ jobs:
           git config --global user.name "NexusCode CI"
           git config --global user.email "ci@nexuscode.dev"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm icons && pnpm typecheck && pnpm build && pnpm test
+      - run: pnpm icons && pnpm build && pnpm typecheck && pnpm test
 
   build-desktop:
     name: Build Desktop (${{ matrix.platform }})
